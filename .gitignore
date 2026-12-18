@@ -1,13 +1,51 @@
-venv/
-__pycache__/
-output/
-results/
-samples/
-*.eml
-.DS_Store
+# Корневые файлы проекта
+/*
+!/.gitignore
+!/.dockerignore
+!/Dockerfile
+!/README.md
+!/requirements.txt
+!/web_index.html
+!/*.py
 
-# Создаются при обучении (docker compose run --rm train)
-*.pkl
-*.csv
-metrics.json
-roc_curve.png
+# Старые эксперименты и вспомогательные проверки
+/main.py
+/restore_samples.py
+/prepare_dataset.py
+/compare_samples.py
+/evaluate_samples_detector.py
+/compare_style_features.py
+/train_balanced_text.py
+/check_image_datasets.py
+/export_requirements.py
+/build_metrics_report.py
+
+# Модели и отчёты, необходимые для воспроизведения
+!/artifacts/
+/artifacts/**
+!/artifacts/fusion_threshold_metrics.json
+!/artifacts/public_text_test_metrics.json
+!/artifacts/mixed_scores_test.json
+!/artifacts/mixed_scores_validation.json
+
+!/artifacts/text_baseline_fpr20/
+!/artifacts/text_baseline_fpr20/model.json
+!/artifacts/text_baseline_fpr20/validation_metrics.json
+
+!/artifacts/span_baseline/
+!/artifacts/span_baseline/model.json
+!/artifacts/span_baseline/validation_metrics.json
+
+!/artifacts/text_fusion/
+!/artifacts/text_fusion/model.joblib
+!/artifacts/text_fusion/test_metrics.json
+!/artifacts/text_fusion/validation_check_metrics.json
+
+!/artifacts/image_baseline/
+!/artifacts/image_baseline/model.json
+!/artifacts/image_baseline/metrics.json
+
+# Сводка полного прогона
+!/reports/
+/reports/*
+!/reports/archive_test_summary.json

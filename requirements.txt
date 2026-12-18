@@ -1,0 +1,6 @@
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+Pillow==13.0.0
+datasets==5.2.0
+huggingface-hub==2.7.0
