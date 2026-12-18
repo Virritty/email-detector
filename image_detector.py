@@ -1,41 +1,66 @@
-from functools import lru_cache
+import json
+from pathlib import Path
+
+import numpy as np
 from PIL import Image
-from transformers import pipeline
+from scipy.special import expit
+import torch
+
+from eml_parser import EmailImage
+from extract_image_features import ImageEncoder, WEIGHTS
 
 
-@lru_cache(maxsize=1)
-def get_image_detector():
-    print("Загрузка модели для картинок...")
-    return pipeline("image-classification", model="Ateeqq/ai-vs-human-image-detector")
+IMAGE_MODEL = (
+    Path(__file__).resolve().parent
+    / "artifacts"
+    / "image_baseline"
+    / "model.json"
+)
 
 
-def analyze_image(image_path):
-    img = None
-    try:
-        detector = get_image_detector()
-        img = Image.open(image_path).convert("RGB")
-        results = detector(img)
+class ImageDetector:
+    def __init__(self, path: Path = IMAGE_MODEL) -> None:
+        config = json.loads(path.read_text(encoding="utf-8"))
+        self.coefficients = np.asarray(config["coefficients"], dtype=float)
+        self.intercept = float(config["intercept"])
+        self.threshold_logit = float(config["threshold_logit"])
 
-        ai_prob = None
-        human_prob = None
+        if config["weights"] != WEIGHTS.name:
+            raise ValueError("Веса MobileNet отличаются от использованных при обучении.")
+        if self.coefficients.shape != (config["feature_count"],):
+            raise ValueError("Размер коэффициентов модели не совпадает с конфигурацией.")
 
-        for res in results:
-            label = str(res.get("label", "")).lower()
-            score = float(res.get("score", 0.0))
-            if "artificial" in label or "ai" in label or "fake" in label:
-                ai_prob = score
-            elif "human" in label or "real" in label:
-                human_prob = score
+        torch.set_num_threads(2)
+        self.encoder = ImageEncoder()
 
-        if ai_prob is None:
-            ai_prob = round(1.0 - human_prob, 4) if human_prob is not None else 0.0
-
-        return {
-            "ai_probability": round(ai_prob, 3),
-            "is_ai": ai_prob >= 0.5,
+    def analyze(self, image: EmailImage) -> dict:
+        result = {
+            "filename": image.filename,
+            "content_type": image.content_type,
+            "content_id": image.content_id,
+            "inline": image.inline,
+            "score": None,
+            "flagged": None,
+            "threshold": float(expit(self.threshold_logit)),
         }
-    except Exception as e:
-        return {"error": str(e), "ai_probability": 0.0, "is_ai": False}
-    finally:
-        if img is not None:
-            img.close()
+
+        try:
+            prepared = self.encoder.prepare(image.data)
+        except (OSError, ValueError, Image.DecompressionBombError) as error:
+            result["error"] = type(error).__name__
+            result["explanation"] = "Изображение не удалось декодировать."
+            return result
+
+        features = self.encoder.encode_batch([prepared])[0]
+        logit = float(features @ self.coefficients + self.intercept)
+        score = float(expit(logit))
+        flagged = logit >= self.threshold_logit
+
+        result["score"] = score
+        result["flagged"] = flagged
+        comparison = "достигла порога" if flagged else "ниже порога"
+        result["explanation"] = (
+            f"Оценка классификатора по признакам MobileNet "
+            f"{score:.3f}, {comparison} {result['threshold']:.3f}."
+        )
+        return result

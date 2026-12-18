@@ -1,0 +1,161 @@
+{
+  "protocol": "synthetic_text_image_combinations",
+  "threshold_selected_on": "validation",
+  "fpr_limit": 0.2,
+  "methods": {
+    "text_only": {
+      "threshold": 0.6019829762025194,
+      "validation": {
+        "rows": 800,
+        "roc_auc": 0.7706333333333334,
+        "precision": 0.9056603773584906,
+        "recall": 0.64,
+        "f1": 0.75,
+        "fpr": 0.2,
+        "fpr_within_20_percent": true,
+        "confusion_matrix": {
+          "tn": 160,
+          "fp": 40,
+          "fn": 216,
+          "tp": 384
+        },
+        "by_combination": {
+          "human_text_real_image": {
+            "total": 200,
+            "flagged_ai": 40,
+            "fpr": 0.2
+          },
+          "human_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 40,
+            "recall": 0.2
+          },
+          "ai_text_real_image": {
+            "total": 200,
+            "flagged_ai": 172,
+            "recall": 0.86
+          },
+          "ai_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 172,
+            "recall": 0.86
+          }
+        }
+      },
+      "test": {
+        "rows": 800,
+        "roc_auc": 0.7647333333333333,
+        "precision": 0.9117647058823529,
+        "recall": 0.62,
+        "f1": 0.7380952380952381,
+        "fpr": 0.18,
+        "fpr_within_20_percent": true,
+        "confusion_matrix": {
+          "tn": 164,
+          "fp": 36,
+          "fn": 228,
+          "tp": 372
+        },
+        "by_combination": {
+          "human_text_real_image": {
+            "total": 200,
+            "flagged_ai": 36,
+            "fpr": 0.18
+          },
+          "human_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 36,
+            "recall": 0.18
+          },
+          "ai_text_real_image": {
+            "total": 200,
+            "flagged_ai": 168,
+            "recall": 0.84
+          },
+          "ai_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 168,
+            "recall": 0.84
+          }
+        }
+      }
+    },
+    "text_and_image": {
+      "threshold": 0.5557474136318238,
+      "validation": {
+        "rows": 800,
+        "roc_auc": 0.836825,
+        "precision": 0.9195652173913044,
+        "recall": 0.705,
+        "f1": 0.7981132075471699,
+        "fpr": 0.185,
+        "fpr_within_20_percent": true,
+        "confusion_matrix": {
+          "tn": 163,
+          "fp": 37,
+          "fn": 177,
+          "tp": 423
+        },
+        "by_combination": {
+          "human_text_real_image": {
+            "total": 200,
+            "flagged_ai": 37,
+            "fpr": 0.185
+          },
+          "human_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 65,
+            "recall": 0.325
+          },
+          "ai_text_real_image": {
+            "total": 200,
+            "flagged_ai": 172,
+            "recall": 0.86
+          },
+          "ai_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 186,
+            "recall": 0.93
+          }
+        }
+      },
+      "test": {
+        "rows": 800,
+        "roc_auc": 0.8265916666666666,
+        "precision": 0.9144144144144144,
+        "recall": 0.6766666666666666,
+        "f1": 0.7777777777777778,
+        "fpr": 0.19,
+        "fpr_within_20_percent": true,
+        "confusion_matrix": {
+          "tn": 162,
+          "fp": 38,
+          "fn": 194,
+          "tp": 406
+        },
+        "by_combination": {
+          "human_text_real_image": {
+            "total": 200,
+            "flagged_ai": 38,
+            "fpr": 0.19
+          },
+          "human_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 58,
+            "recall": 0.29
+          },
+          "ai_text_real_image": {
+            "total": 200,
+            "flagged_ai": 163,
+            "recall": 0.815
+          },
+          "ai_text_ai_image": {
+            "total": 200,
+            "flagged_ai": 185,
+            "recall": 0.925
+          }
+        }
+      }
+    }
+  }
+}
