@@ -165,6 +165,8 @@ docker start email-detector-llm
 ```powershell
 docker build -t email-detector .
 ```
+docker compose up --build -d
+docker compose down
 
 ### 3. Запуск веб-приложения
 
