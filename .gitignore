@@ -49,3 +49,4 @@
 !/reports/
 /reports/*
 !/reports/archive_test_summary.json
+!/docker-compose.yml
