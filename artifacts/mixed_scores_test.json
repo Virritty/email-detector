@@ -1,0 +1,12 @@
+{
+  "dataset": "roft",
+  "split": "test",
+  "documents": 888,
+  "human": 115,
+  "mixed": 773,
+  "window_size": 3,
+  "window_weight_from_validation": 0.5,
+  "baseline_roc_auc": 0.6147139884132966,
+  "combined_roc_auc": 0.78690590021936,
+  "roc_auc_gain": 0.1721919118060634
+}

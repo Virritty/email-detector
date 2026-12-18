@@ -1,0 +1,39 @@
+{
+  "dataset": "roft",
+  "split": "validation",
+  "documents": 925,
+  "human": 152,
+  "mixed": 773,
+  "window_size": 3,
+  "baseline_roc_auc": 0.5754663988561313,
+  "best": {
+    "window_weight": 0.5,
+    "roc_auc": 0.7905715939266018
+  },
+  "results": [
+    {
+      "window_weight": 0.0,
+      "roc_auc": 0.5754663988561313
+    },
+    {
+      "window_weight": 0.1,
+      "roc_auc": 0.6401324300401716
+    },
+    {
+      "window_weight": 0.25,
+      "roc_auc": 0.7340164771566691
+    },
+    {
+      "window_weight": 0.5,
+      "roc_auc": 0.7905715939266018
+    },
+    {
+      "window_weight": 0.75,
+      "roc_auc": 0.7828351603458841
+    },
+    {
+      "window_weight": 1.0,
+      "roc_auc": 0.7676346428814598
+    }
+  ]
+}

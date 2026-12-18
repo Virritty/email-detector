@@ -1,0 +1,27 @@
+{
+  "split": "test",
+  "document": {
+    "rows": 28352,
+    "threshold": 0.5581442660067363,
+    "roc_auc": 0.9202727669320612,
+    "precision": 0.8885968346289358,
+    "recall": 0.8811068596462042,
+    "f1": 0.8848359971041934,
+    "fpr_human": 0.19304196143037117,
+    "confusion_matrix": {
+      "tn": 8327,
+      "fp": 1992,
+      "fn": 2144,
+      "tp": 15889
+    }
+  },
+  "roft_localization": {
+    "documents": 888,
+    "threshold": 0.374382408607528,
+    "character_precision": 0.6306400319324618,
+    "character_recall": 0.7381699809449358,
+    "character_f1": 0.6801813779490448
+  },
+  "roft_document_roc_auc": 0.6147139884132966,
+  "elapsed_seconds": 24.27
+}
