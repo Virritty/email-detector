@@ -1,0 +1,33 @@
+{
+  "found": 1941,
+  "attempted": 1941,
+  "processed": 1941,
+  "failed": 0,
+  "summary_only": true,
+  "decision_mode": "weighted",
+  "verdicts": {
+    "Human-Written": 1184,
+    "AI-Generated": 757
+  },
+  "text_verdicts": {
+    "Human-Written": 1184,
+    "AI-Generated": 757
+  },
+  "decision_methods": {
+    "text_only": 1937,
+    "text_and_max_image": 4
+  },
+  "verdicts_changed_by_combined_decision": 0,
+  "verdict_transitions": {},
+  "images": 6,
+  "images_scored": 6,
+  "images_flagged": 4,
+  "human_with_flagged_sentences": 1184,
+  "human_with_all_sentences_flagged": 23,
+  "elapsed_seconds": 111.01,
+  "errors": [],
+  "review_required": 65,
+  "mime_disagreements": 7,
+  "separate_signal_checked": 4,
+  "separate_signal_changed": 1
+}

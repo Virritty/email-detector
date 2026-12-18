@@ -1,0 +1,19 @@
+{
+  "split": "validation",
+  "train_rows": 227798,
+  "validation_rows": 28475,
+  "training_seconds": 182.57,
+  "threshold": 0.5581442660067363,
+  "roc_auc": 0.9188952283160396,
+  "precision": 0.885954249088297,
+  "recall": 0.8850739677633032,
+  "f1": 0.8855138896559341,
+  "fpr_human": 0.19924703156675355,
+  "confusion_matrix": {
+    "tn": 8295,
+    "fp": 2064,
+    "fn": 2082,
+    "tp": 16034
+  },
+  "total_seconds": 205.3
+}

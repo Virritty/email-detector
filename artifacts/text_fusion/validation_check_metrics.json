@@ -1,0 +1,44 @@
+{
+  "split": "validation_check",
+  "calibration_target_fpr": 0.15,
+  "threshold": 0.6346583269421531,
+  "by_dataset": {
+    "llmtrace": {
+      "human": 2398,
+      "ai": 3539,
+      "roc_auc": 0.9117299171556968,
+      "precision": 0.9505451713395638,
+      "f1": 0.7994105125266088,
+      "threshold": 0.6346583269421531,
+      "false_positives": 127,
+      "true_positives": 2441,
+      "fpr": 0.05296080066722268,
+      "recall": 0.6897428652161628
+    },
+    "roft": {
+      "human": 38,
+      "ai": 193,
+      "roc_auc": 0.7416143986910281,
+      "precision": 0.9439252336448598,
+      "f1": 0.6733333333333333,
+      "threshold": 0.6346583269421531,
+      "false_positives": 6,
+      "true_positives": 101,
+      "fpr": 0.15789473684210525,
+      "recall": 0.5233160621761658
+    },
+    "seqxgpt": {
+      "human": 153,
+      "ai": 797,
+      "roc_auc": 0.8017237844531371,
+      "precision": 0.9519450800915332,
+      "f1": 0.6742301458670988,
+      "threshold": 0.6346583269421531,
+      "false_positives": 21,
+      "true_positives": 416,
+      "fpr": 0.13725490196078433,
+      "recall": 0.5219573400250941
+    }
+  },
+  "elapsed_seconds": 184.39
+}

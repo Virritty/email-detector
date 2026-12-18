@@ -1,0 +1,19 @@
+{
+  "split": "validation",
+  "dataset": "roft",
+  "documents": 925,
+  "sentences": 14892,
+  "threshold": 0.374382408607528,
+  "character_precision": 0.612172546369533,
+  "character_recall": 0.7296093475906463,
+  "character_f1": 0.6657517353305932,
+  "gold_ai_characters": 327785,
+  "predicted_ai_characters": 390666,
+  "correct_ai_characters": 239155,
+  "training_data": {
+    "documents": 7402,
+    "human_sentences": 85882,
+    "ai_sentences": 33078
+  },
+  "total_seconds": 9.2
+}
