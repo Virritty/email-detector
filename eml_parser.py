@@ -1,106 +1,135 @@
-import email
+from dataclasses import dataclass, field
 from email import policy
-from email.header import decode_header
-import os
-
-IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp", ".tiff")
-
-
-def decode_filename(raw_name):
-    if not raw_name:
-        return None
-
-    parts = decode_header(raw_name)
-    result = ""
-    for content, encoding in parts:
-        if isinstance(content, bytes):
-            result += content.decode(encoding or "utf-8", errors="replace")
-        else:
-            result += content
-    return result
+from email.message import EmailMessage
+from email.parser import BytesParser
+from html.parser import HTMLParser
+from pathlib import Path
+import re
 
 
-def is_image_part(part):
-    content_type = (part.get_content_type() or "").lower()
-
-    if content_type.startswith("image/"):
-        return True
-
-    if content_type == "application/octet-stream":
-        filename = decode_filename(part.get_filename())
-        if filename and filename.lower().endswith(IMAGE_EXTENSIONS):
-            return True
-
-    return False
+@dataclass
+class EmailImage:
+    filename: str | None
+    content_type: str
+    content_id: str | None
+    inline: bool
+    data: bytes = field(repr=False)
 
 
-def get_unique_path(directory, filename):
-    base, ext = os.path.splitext(filename)
-    safe_base = base or "image"
-    candidate = os.path.join(directory, f"{safe_base}{ext}")
-    counter = 1
-    while os.path.exists(candidate):
-        candidate = os.path.join(directory, f"{safe_base}_{counter}{ext}")
-        counter += 1
-    return candidate
+@dataclass
+class ParsedEmail:
+    subject: str
+    sender: str
+    headers: list[tuple[str, str]]
+    plain_text: str
+    html: str
+    body_text: str
+    images: list[EmailImage]
 
 
-def parse_eml(filepath):
-    result = {
-        "subject": "",
-        "text": "",
-        "html": "",
-        "images": [],
+class HtmlTextParser(HTMLParser):
+    BLOCK_TAGS = {
+        "br", "p", "div", "li", "tr", "blockquote",
+        "h1", "h2", "h3", "h4", "h5", "h6",
     }
+    HIDDEN_TAGS = {"head", "script", "style", "template"}
 
-    with open(filepath, "rb") as f:
-        msg = email.message_from_binary_file(f, policy=policy.default)
+    def __init__(self) -> None:
+        super().__init__()
+        self.chunks: list[str] = []
+        self.hidden_tags: list[str] = []
 
-    raw_subject = msg.get("subject")
-    if raw_subject:
-        subject_parts = decode_header(raw_subject)
-        subject_text = ""
-        for s_part, s_enc in subject_parts:
-            if isinstance(s_part, bytes):
-                subject_text += s_part.decode(s_enc or "utf-8", errors="replace")
-            else:
-                subject_text += s_part
-        result["subject"] = subject_text
+    def handle_starttag(self, tag, attrs) -> None:
+        if tag in self.HIDDEN_TAGS:
+            self.hidden_tags.append(tag)
+        elif not self.hidden_tags:
+            if tag in self.BLOCK_TAGS:
+                self.chunks.append("\n")
+            elif tag in {"td", "th"}:
+                self.chunks.append(" ")
 
-    name = os.path.splitext(os.path.basename(filepath))[0]
-    img_dir = os.path.join("output", name)
-    os.makedirs(img_dir, exist_ok=True)
+    def handle_endtag(self, tag) -> None:
+        if self.hidden_tags:
+            if self.hidden_tags[-1] == tag:
+                self.hidden_tags.pop()
+        elif tag in self.BLOCK_TAGS:
+            self.chunks.append("\n")
 
-    text_parts = []
-    html_parts = []
+    def handle_data(self, data: str) -> None:
+        if not self.hidden_tags:
+            self.chunks.append(re.sub(r"\s+", " ", data))
 
-    for part in msg.walk():
-        content_type = (part.get_content_type() or "").lower()
 
-        if content_type == "text/plain":
-            payload = part.get_payload(decode=True)
-            if payload:
-                decoded = payload.decode(part.get_content_charset() or "utf-8", errors="replace")
-                text_parts.append(decoded)
+def decode_text(part: EmailMessage | None) -> str:
+    if part is None:
+        return ""
 
-        elif content_type == "text/html":
-            payload = part.get_payload(decode=True)
-            if payload:
-                decoded = payload.decode(part.get_content_charset() or "utf-8", errors="replace")
-                html_parts.append(decoded)
+    data = part.get_payload(decode=True) or b""
+    for encoding in (part.get_content_charset(), "utf-8-sig", "cp1251"):
+        if encoding is None:
+            continue
+        try:
+            return data.decode(encoding)
+        except (UnicodeDecodeError, LookupError):
+            continue
 
-        elif is_image_part(part):
-            raw_filename = part.get_filename()
-            filename = os.path.basename(decode_filename(raw_filename) or "image_unknown")
-            img_path = get_unique_path(img_dir, filename)
+    return data.decode("utf-8", errors="replace")
 
-            img_data = part.get_payload(decode=True)
-            if img_data:
-                with open(img_path, "wb") as img:
-                    img.write(img_data)
-                result["images"].append(img_path)
 
-    result["text"] = "\n".join(text_parts)
-    result["html"] = "\n".join(html_parts)
+def clean_text(text: str) -> str:
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"[\u200b\u2060\ufeff\x00]", "", text)
+    lines = [line.strip() for line in text.split("\n")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
-    return result
+
+def extract_images(message: EmailMessage) -> list[EmailImage]:
+    images = []
+
+    for part in message.walk():
+        if part.get_content_maintype() != "image" or part.is_multipart():
+            continue
+
+        content_id = str(part.get("Content-ID", "")).strip().strip("<>") or None
+        disposition = part.get_content_disposition()
+
+        images.append(
+            EmailImage(
+                filename=part.get_filename(),
+                content_type=part.get_content_type(),
+                content_id=content_id,
+                inline=disposition == "inline"
+                or (disposition is None and content_id is not None),
+                data=part.get_payload(decode=True) or b"",
+            )
+        )
+
+    return images
+
+
+def parse_eml(path: Path) -> ParsedEmail:
+    with path.open("rb") as source:
+        message = BytesParser(policy=policy.default).parse(source)
+
+    if not message.keys():
+        raise ValueError("В письме не найдены заголовки EML")
+
+    plain_text = decode_text(message.get_body(preferencelist=("plain",)))
+    html = decode_text(message.get_body(preferencelist=("html",)))
+
+    body_text = clean_text(plain_text)
+    if not body_text and html:
+        parser = HtmlTextParser()
+        parser.feed(html)
+        parser.close()
+        body_text = clean_text("".join(parser.chunks))
+
+    return ParsedEmail(
+        subject=str(message.get("Subject", "")),
+        sender=str(message.get("From", "")),
+        headers=[(name, str(value)) for name, value in message.items()],
+        plain_text=plain_text,
+        html=html,
+        body_text=body_text,
+        images=extract_images(message),
+    )
