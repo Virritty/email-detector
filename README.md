@@ -4,6 +4,11 @@
 
 Проект предназначен для анализа писем в формате EML и выявления признаков использования генеративного искусственного интеллекта при создании текста и изображений.
 
+## Документация
+
+- [Эксперименты, улучшение метрик и ограничения](docs/experiments.md)
+- [Структура и команды воспроизведения](docs/structure.md)
+
 ## Возможности
 
 - Анализ отдельных EML и пакетная обработка каталогов.
@@ -165,8 +170,13 @@ docker start email-detector-llm
 ```powershell
 docker build -t email-detector .
 ```
+
+Для запуска обоих сервисов через Docker Compose из корня проекта:
+
+```powershell
 docker compose up --build -d
 docker compose down
+```
 
 ### 3. Запуск веб-приложения
 
@@ -207,9 +217,10 @@ email-detector/
 ├── web_app.py
 ├── web_index.html
 ├── run_web.py
-├── prepare_labeled_eml.py
+├── experiments/
 ├── artifacts/
 ├── reports/
+├── docs/
 ├── requirements.txt
 ├── Dockerfile
 ├── .dockerignore
@@ -219,7 +230,7 @@ email-detector/
 Размеченный архив EML формируется командой:
 
 ```powershell
-python prepare_labeled_eml.py
+python -m experiments.prepare_labeled_eml
 ```
 
 ## Итог

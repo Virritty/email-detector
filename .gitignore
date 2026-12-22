@@ -50,3 +50,11 @@
 /reports/*
 !/reports/archive_test_summary.json
 !/docker-compose.yml
+
+# Документация и эксперименты
+!/docs/
+!/docs/*.md
+!/experiments/
+!/experiments/*.py
+/experiments/__pycache__/
+!/pyproject.toml
