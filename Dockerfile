@@ -21,7 +21,10 @@ RUN python -c "from torchvision.models import MobileNet_V3_Small_Weights; Mobile
 RUN useradd --create-home --uid 10001 app \
     && install -d -o app -g app /app/data
 
-COPY *.py web_index.html ./
+COPY main.py ./
+COPY detector/ detector/
+COPY training/ training/
+COPY web/ web/
 COPY artifacts/text_baseline_fpr20/model.json artifacts/text_baseline_fpr20/model.json
 COPY artifacts/span_baseline/model.json artifacts/span_baseline/model.json
 COPY artifacts/text_fusion/model.joblib artifacts/text_fusion/model.joblib
@@ -31,4 +34,4 @@ COPY artifacts/fusion_threshold_metrics.json artifacts/fusion_threshold_metrics.
 USER app
 EXPOSE 8000
 
-CMD ["python", "run_web.py"]
+CMD ["python", "main.py", "web"]

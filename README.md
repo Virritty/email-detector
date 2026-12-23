@@ -207,31 +207,41 @@ docker run --rm --cpus=2 --name email-detector -p 127.0.0.1:8001:8000 -e LOCAL_L
 
 ```text
 email-detector/
-├── analyze_email.py
-├── analyze_batch.py
-├── eml_parser.py
-├── text_segments.py
-├── text_fusion_runtime.py
-├── image_detector.py
-├── local_llm.py
-├── web_app.py
-├── web_index.html
-├── run_web.py
-├── experiments/
-├── artifacts/
-├── reports/
-├── docs/
+├── detector/
+│   ├── parser.py     # EML, фрагменты, MIME и признаки
+│   ├── text.py       # Документный и комбинированный детекторы
+│   ├── image.py      # MobileNet и обработка изображений
+│   ├── llm.py        # Локальная Qwen
+│   └── analyzer.py   # Итоговая оценка, анализ и пакетная обработка
+├── training/
+│   ├── data.py       # Подготовка публичных текстовых датасетов
+│   ├── text.py       # Обучение и калибровка моделей текста
+│   ├── image.py      # Обучение модели изображений
+│   ├── evaluate.py   # Эксперименты и расчёт метрик
+│   └── labeled.py    # Формирование размеченных EML
+├── web/
+│   ├── app.py        # FastAPI и запуск сервера
+│   └── index.html    # Веб-интерфейс
+├── artifacts/       # Модели и экспериментальные метрики
+├── reports/         # Сводка пакетной обработки
+├── docs/            # Эксперименты и инструкции
+├── main.py          # Единая точка входа CLI
 ├── requirements.txt
+├── pyproject.toml
 ├── Dockerfile
-├── .dockerignore
-└── README.md
+└── docker-compose.yml
 ```
 
-Размеченный архив EML формируется командой:
+### CLI
 
 ```powershell
-python -m experiments.prepare_labeled_eml
+python main.py --help
+python main.py analyze path/to/message.eml
+python main.py batch path/to/eml-directory
+python main.py prepare-labeled
 ```
+
+Полный список команд обучения и оценки приведён в [инструкции](docs/structure.md).
 
 ## Итог
 

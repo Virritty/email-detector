@@ -9,24 +9,27 @@ description = "Детектор ИИ-сгенерированного конте
 requires-python = ">=3.11"
 dependencies = [
     "torch",
-    "transformers",
     "datasets",
-    "pandas",
     "numpy",
     "scikit-learn",
     "joblib",
-    "beautifulsoup4",
     "Pillow",
-    "matplotlib",
+    "torchvision",
+    "scipy",
+    "huggingface-hub",
+    "pyarrow",
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "threadpoolctl",
 ]
 
+[project.scripts]
+email-detector = "main:main"
+
 [tool.setuptools]
-py-modules = [
-    "main",
-    "eml_parser",
-    "text_detector",
-    "html_detector",
-    "image_detector",
-    "train_detector",
-    "download_data",
-]
+py-modules = ["main"]
+packages = ["detector", "training", "web"]
+
+[tool.setuptools.package-data]
+web = ["index.html"]

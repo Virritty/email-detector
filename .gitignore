@@ -5,11 +5,9 @@
 !/Dockerfile
 !/README.md
 !/requirements.txt
-!/web_index.html
-!/*.py
+!/main.py
 
 # Старые эксперименты и вспомогательные проверки
-/main.py
 /restore_samples.py
 /prepare_dataset.py
 /compare_samples.py
@@ -54,7 +52,12 @@
 # Документация и эксперименты
 !/docs/
 !/docs/*.md
-!/experiments/
-!/experiments/*.py
-/experiments/__pycache__/
+!/detector/
+!/detector/*.py
+!/training/
+!/training/*.py
+!/web/
+!/web/*.py
+!/web/index.html
+**/__pycache__/
 !/pyproject.toml
