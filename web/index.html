@@ -264,9 +264,9 @@
     return `${percent(before)} → ${percent(after)} (${sign}${number.format(Math.abs(difference))})`;
   }
 
-  function verdictLabel(verdict) {
-    if (verdict === "AI-Generated") return "Модель нашла признаки ИИ";
-    if (verdict === "Human-Written") return "Оценка ниже порога";
+  function verdictLabel(verdict, image = false) {
+    if (verdict === "AI-Generated") return "Сгенерировано ИИ (AI-Generated)";
+    if (verdict === "Human-Written") return image ? "Создано человеком" : "Написано человеком (Human-Written)";
     return "Оценка недоступна";
   }
 
@@ -506,7 +506,7 @@
     const flagged = item.flagged === true;
     const verdict = !scored ? null : flagged ? "AI-Generated" : "Human-Written";
     info.append(element(
-      "span", verdictLabel(verdict), flagged ? "badge warning" : "badge"
+      "span", verdictLabel(verdict, true), flagged ? "badge warning" : "badge"
     ));
 
     const reason = element("div", undefined, "reason");
