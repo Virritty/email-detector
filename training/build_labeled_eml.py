@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 import re
 
-from eml_parser import clean_text, parse_eml
-from text_segments import segment_email
+from detector.eml_parser import clean_text, parse_eml
+from detector.text_segments import segment_email
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 INPUT_PATH = ROOT / "data" / "eml_pairs.jsonl"
 OUTPUT_DIR = ROOT / "data" / "labeled_eml_corp_001"
 

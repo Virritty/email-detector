@@ -141,44 +141,18 @@ SeqXGPT и модели отдельных предложений.
 
 Для запуска требуется Docker Desktop в режиме Linux-контейнеров.
 
-### 1. Запуск локальной LLM
-
-Выполнить при первом запуске:
+Для сборки и запуска сайта и локальной Qwen выполните из корня репозитория:
 
 ```powershell
-docker run -d --name email-detector-llm --cpus=2 -p 127.0.0.1:8082:8080 ghcr.io/ggml-org/llama.cpp:server -hf Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M --host 0.0.0.0 --port 8080 --n-gpu-layers 0 --threads 2 --ctx-size 2048
-```
-
-После загрузки модели её готовность можно проверить по адресу
-http://127.0.0.1:8082/health.
-
-Для повторного запуска созданного контейнера:
-
-```powershell
-docker start email-detector-llm
-```
-
-### 2. Сборка приложения
-
-Из корневого каталога проекта:
-
-```powershell
-docker build -t email-detector .
-```
 docker compose up --build -d
-docker compose down
-
-### 3. Запуск веб-приложения
-
-```powershell
-docker run --rm --cpus=2 --name email-detector -p 127.0.0.1:8001:8000 -e LOCAL_LLM_URL=http://host.docker.internal:8082/v1/chat/completions email-detector
 ```
 
 Приложение доступно по адресу
 **[http://127.0.0.1:8001](http://127.0.0.1:8001)**.
 
-Для выполнения дополнительной проверки локальной LLM
-необходимо включить соответствующую опцию на сайте.
+Готовность Qwen можно проверить по адресу [http://127.0.0.1:8082/health](http://127.0.0.1:8082/health).
+Для дополнительной проверки письма через Qwen включите соответствующую
+опцию на сайте. Для остановки сервисов выполните `docker compose down`.
 
 ## API
 
@@ -197,30 +171,40 @@ docker run --rm --cpus=2 --name email-detector -p 127.0.0.1:8001:8000 -e LOCAL_L
 
 ```text
 email-detector/
-├── analyze_email.py
-├── analyze_batch.py
-├── eml_parser.py
-├── text_segments.py
-├── text_fusion_runtime.py
-├── image_detector.py
-├── local_llm.py
-├── web_app.py
-├── web_index.html
-├── run_web.py
-├── prepare_labeled_eml.py
+├── detector/
+│   ├── analyze_email.py
+│   ├── analyze_batch.py
+│   ├── eml_parser.py
+│   ├── text_segments.py
+│   ├── text_fusion_runtime.py
+│   ├── image_detector.py
+│   └── local_llm.py
+├── training/
+├── web/
+│   ├── web_app.py
+│   ├── web_index.html
+│   └── run_web.py
+├── docs/
 ├── artifacts/
 ├── reports/
+├── legacy/             # исходники раннего прототипа
 ├── requirements.txt
 ├── Dockerfile
 ├── .dockerignore
 └── README.md
 ```
 
-Размеченный архив EML формируется командой:
+Из корня репозитория можно запустить анализ письма, папки или подготовку
+размеченного архива:
 
 ```powershell
-python prepare_labeled_eml.py
+python -m detector.analyze_email path/to/message.eml
+python -m detector.analyze_batch path/to/eml-directory
+python -m training.prepare_labeled_eml
 ```
+
+Список команд обучения и оценки качества приведён в [docs/structure.md](docs/structure.md),
+результаты экспериментов — в [docs/experiments.md](docs/experiments.md).
 
 ## Итог
 

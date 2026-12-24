@@ -16,7 +16,7 @@ from sklearn.metrics import (
 )
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "public_text_split"
 OUTPUT_DIR = ROOT / "artifacts" / "text_baseline_fpr20"
 

@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 FUSION_REPORT = (
-    Path(__file__).resolve().parent
+    Path(__file__).resolve().parents[1]
     / "artifacts"
     / "fusion_threshold_metrics.json"
 )

@@ -4,11 +4,11 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-from analyze_email import DOCUMENT_MODEL, SENTENCE_MODEL, LinearTextDetector
-from train_span_model import read_roft, roft_sentences
+from detector.analyze_email import DOCUMENT_MODEL, SENTENCE_MODEL, LinearTextDetector
+from training.train_span_model import read_roft, roft_sentences
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = ROOT / "artifacts" / "mixed_scores_validation.json"
 WINDOW_SIZE = 3
 WEIGHTS = (0.0, 0.1, 0.25, 0.5, 0.75, 1.0)

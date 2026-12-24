@@ -6,11 +6,11 @@ import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
 from sklearn.linear_model import SGDClassifier
 
-from text_segments import segment_email
-from train_text_model import VECTORIZER_CONFIG
+from detector.text_segments import segment_email
+from training.train_text_model import VECTORIZER_CONFIG
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "public_text_split"
 OUTPUT_DIR = ROOT / "artifacts" / "span_baseline"
 BATCH_SIZE = 512

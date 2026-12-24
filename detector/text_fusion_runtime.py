@@ -4,7 +4,7 @@ from functools import lru_cache
 class TextFusionDetector:
     def __init__(self, document_model, sentence_model) -> None:
         from joblib import load
-        from train_text_fusion import MODEL_PATH, build_features
+        from training.train_text_fusion import MODEL_PATH, build_features
 
         self.bundle = load(MODEL_PATH)
         self.threshold = float(self.bundle["threshold"])

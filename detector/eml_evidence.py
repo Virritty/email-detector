@@ -1,6 +1,6 @@
 import re
 
-from eml_parser import HtmlTextParser, ParsedEmail
+from detector.eml_parser import HtmlTextParser, ParsedEmail
 
 
 PROMPT_HEADINGS = (

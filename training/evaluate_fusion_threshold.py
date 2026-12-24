@@ -6,7 +6,7 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "fusion_validation"
 REPORT_PATH = ROOT / "artifacts" / "fusion_threshold_metrics.json"
 

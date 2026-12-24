@@ -17,10 +17,10 @@ from sklearn.metrics import (
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from split_text_dataset import Groups, choose_split
+from training.split_text_dataset import Groups, choose_split
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "image_features"
 OUTPUT_DIR = ROOT / "artifacts" / "image_baseline"
 

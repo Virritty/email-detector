@@ -1,4 +1,4 @@
-from eml_parser import HtmlTextParser, ParsedEmail, clean_text
+from detector.eml_parser import HtmlTextParser, ParsedEmail, clean_text
 
 
 def compare_mime_parts(

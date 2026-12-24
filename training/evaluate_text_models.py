@@ -11,11 +11,11 @@ from sklearn.metrics import (
     roc_auc_score,
 )
 
-from analyze_email import DOCUMENT_MODEL, SENTENCE_MODEL, LinearTextDetector
-from train_span_model import overlap, roft_sentences
+from detector.analyze_email import DOCUMENT_MODEL, SENTENCE_MODEL, LinearTextDetector
+from training.train_span_model import overlap, roft_sentences
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 TEST_PATH = ROOT / "data" / "public_text_split" / "test.jsonl"
 REPORT_PATH = ROOT / "artifacts" / "public_text_test_metrics.json"
 BATCH_SIZE = 512

@@ -14,10 +14,10 @@ import torch
 from torch import nn
 from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
-from ntire_loader import NTIRE, download_shard, iter_ntire_shard
+from training.ntire_loader import NTIRE, download_shard, iter_ntire_shard
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DEFACTIFY = "Rajarshi-Roy-research/Defactify_Image_Dataset"
 WEIGHTS = MobileNet_V3_Small_Weights.IMAGENET1K_V1
 BATCH_SIZE = 32

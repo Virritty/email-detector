@@ -1,8 +1,13 @@
 **
 !Dockerfile
 !requirements.txt
-!*.py
-!web_index.html
+!detector/
+!detector/*.py
+!training/
+!training/*.py
+!web/
+!web/*.py
+!web/web_index.html
 !artifacts/
 artifacts/**
 !artifacts/text_baseline_fpr20/model.json

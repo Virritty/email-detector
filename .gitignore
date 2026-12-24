@@ -5,8 +5,19 @@
 !/Dockerfile
 !/README.md
 !/requirements.txt
-!/web_index.html
 !/*.py
+!/detector/
+!/detector/*.py
+!/training/
+!/training/*.py
+!/web/
+!/web/*.py
+!/web/web_index.html
+!/docs/
+!/docs/*.md
+!/legacy/
+!/legacy/*.py
+**/__pycache__/
 
 # Старые эксперименты и вспомогательные проверки
 /main.py

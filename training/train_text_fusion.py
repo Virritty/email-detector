@@ -15,14 +15,14 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
 from threadpoolctl import threadpool_limits
 
-from analyze_email import DOCUMENT_MODEL, SENTENCE_MODEL, LinearTextDetector
-from check_validation_thresholds import metrics_at_threshold
-from mixed_text_score import strongest_window
-from text_segments import segment_email
-from train_text_model import model_text
+from detector.analyze_email import DOCUMENT_MODEL, SENTENCE_MODEL, LinearTextDetector
+from training.check_validation_thresholds import metrics_at_threshold
+from detector.mixed_text_score import strongest_window
+from detector.text_segments import segment_email
+from training.train_text_model import model_text
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "public_text_split"
 OUTPUT_DIR = ROOT / "artifacts" / "text_fusion"
 MODEL_PATH = OUTPUT_DIR / "model.joblib"

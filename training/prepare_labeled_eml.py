@@ -10,13 +10,13 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import pyarrow.parquet as pq
 from huggingface_hub import hf_hub_download
 
-import build_labeled_eml as builder
-from eml_parser import clean_text
-from split_text_dataset import normalized_text
-from text_segments import segment_email
+from training import build_labeled_eml as builder
+from detector.eml_parser import clean_text
+from training.split_text_dataset import normalized_text
+from detector.text_segments import segment_email
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATASET = "shossan/CloseShell_2"
 REVISION = "8ee89717d04f5789516a8adf3b232422548095e2"
 SOURCE_FILE = "data/unseen_author_test.parquet"

@@ -17,6 +17,6 @@ class PublicUrlFilter(logging.Filter):
 
 
 if __name__ == "__main__":
-    config = uvicorn.Config("web_app:app", host="0.0.0.0", port=8000)
+    config = uvicorn.Config("web.web_app:app", host="0.0.0.0", port=8000)
     logging.getLogger("uvicorn.error").addFilter(PublicUrlFilter())
     uvicorn.Server(config).run()

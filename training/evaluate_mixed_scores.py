@@ -2,7 +2,7 @@ import json
 
 from sklearn.metrics import roc_auc_score
 
-from compare_mixed_scores import (
+from training.compare_mixed_scores import (
     DOCUMENT_MODEL,
     ROOT,
     SENTENCE_MODEL,

@@ -18,15 +18,13 @@ dependencies = [
     "beautifulsoup4",
     "Pillow",
     "matplotlib",
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
 ]
 
 [tool.setuptools]
-py-modules = [
-    "main",
-    "eml_parser",
-    "text_detector",
-    "html_detector",
-    "image_detector",
-    "train_detector",
-    "download_data",
-]
+packages = ["detector", "training", "web"]
+
+[tool.setuptools.package-data]
+web = ["web_index.html"]

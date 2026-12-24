@@ -7,19 +7,19 @@ import numpy as np
 from scipy.special import expit
 from sklearn.feature_extraction.text import HashingVectorizer
 
-from combine_email_signals import combine_email_signals
-from email_decision import DECISION_MODES, DEFAULT_DECISION_MODE, select_email_decision
-from eml_evidence import collect_eml_evidence
-from eml_parser import parse_eml
-from image_detector import ImageDetector
-from mime_comparison import compare_mime_parts
-from mixed_text_score import combine_scores
-from separate_signal_verdict import compare_separate_signals
-from text_fusion_runtime import get_text_fusion_detector
-from text_segments import segment_email
+from detector.combine_email_signals import combine_email_signals
+from detector.email_decision import DECISION_MODES, DEFAULT_DECISION_MODE, select_email_decision
+from detector.eml_evidence import collect_eml_evidence
+from detector.eml_parser import parse_eml
+from detector.image_detector import ImageDetector
+from detector.mime_comparison import compare_mime_parts
+from detector.mixed_text_score import combine_scores
+from detector.separate_signal_verdict import compare_separate_signals
+from detector.text_fusion_runtime import get_text_fusion_detector
+from detector.text_segments import segment_email
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DOCUMENT_MODEL = ROOT / "artifacts" / "text_baseline_fpr20" / "model.json"
 SENTENCE_MODEL = ROOT / "artifacts" / "span_baseline" / "model.json"
 

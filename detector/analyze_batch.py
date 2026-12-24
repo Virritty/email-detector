@@ -4,18 +4,18 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from analyze_email import (
+from detector.analyze_email import (
     DOCUMENT_MODEL,
     SENTENCE_MODEL,
     LinearTextDetector,
     analyze_email,
     explain_final_decision,
 )
-from image_detector import ImageDetector
-from email_decision import DECISION_MODES, DEFAULT_DECISION_MODE, select_email_decision
+from detector.image_detector import ImageDetector
+from detector.email_decision import DECISION_MODES, DEFAULT_DECISION_MODE, select_email_decision
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def write_json(path: Path, data: dict) -> None:

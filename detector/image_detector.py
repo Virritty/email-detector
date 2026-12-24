@@ -6,12 +6,12 @@ from PIL import Image
 from scipy.special import expit
 import torch
 
-from eml_parser import EmailImage
-from extract_image_features import ImageEncoder, WEIGHTS
+from detector.eml_parser import EmailImage
+from training.extract_image_features import ImageEncoder, WEIGHTS
 
 
 IMAGE_MODEL = (
-    Path(__file__).resolve().parent
+    Path(__file__).resolve().parents[1]
     / "artifacts"
     / "image_baseline"
     / "model.json"

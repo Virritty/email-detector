@@ -7,15 +7,15 @@ import numpy as np
 from scipy.special import expit
 from threadpoolctl import threadpool_limits
 
-from analyze_email import DOCUMENT_MODEL, LinearTextDetector
-from combine_email_signals import combine_email_signals
-from train_image_model import DATA_DIR as IMAGE_FEATURES_DIR
-from train_image_model import FILES as IMAGE_FEATURE_FILES
-from train_image_model import OUTPUT_DIR as IMAGE_ARTIFACTS_DIR
-from train_image_model import plan_splits
+from detector.analyze_email import DOCUMENT_MODEL, LinearTextDetector
+from detector.combine_email_signals import combine_email_signals
+from training.train_image_model import DATA_DIR as IMAGE_FEATURES_DIR
+from training.train_image_model import FILES as IMAGE_FEATURE_FILES
+from training.train_image_model import OUTPUT_DIR as IMAGE_ARTIFACTS_DIR
+from training.train_image_model import plan_splits
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 TEXT_DIR = ROOT / "data" / "public_text_split"
 OUTPUT_DIR = ROOT / "data" / "fusion_validation"
 IMAGE_MODEL_PATH = IMAGE_ARTIFACTS_DIR / "model.json"

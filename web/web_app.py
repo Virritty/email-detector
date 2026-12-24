@@ -3,24 +3,24 @@ from contextlib import asynccontextmanager
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from text_fusion_runtime import get_text_fusion_detector
+from detector.text_fusion_runtime import get_text_fusion_detector
 from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from PIL import Image, ImageFilter, ImageOps
 from scipy.special import expit
 from typing import Literal
 
-from email_decision import select_email_decision
-from analyze_email import (
+from detector.email_decision import select_email_decision
+from detector.analyze_email import (
     DOCUMENT_MODEL,
     SENTENCE_MODEL,
     LinearTextDetector,
     analyze_email,
     explain_final_decision,
 )
-from eml_parser import parse_eml
-from local_llm import analyze_local
-from image_detector import ImageDetector
+from detector.eml_parser import parse_eml
+from detector.local_llm import analyze_local
+from detector.image_detector import ImageDetector
 
 
 ROOT = Path(__file__).resolve().parent

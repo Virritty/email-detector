@@ -8,7 +8,7 @@ from pathlib import Path
 from datasets import load_dataset
 from huggingface_hub import HfApi
 
-from eml_parser import clean_text
+from detector.eml_parser import clean_text
 
 
 DATASETS = {
@@ -17,7 +17,7 @@ DATASETS = {
     "seqxgpt": "TheItCrOw/SeqXGPT",
 }
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
 def text_value(value) -> str:

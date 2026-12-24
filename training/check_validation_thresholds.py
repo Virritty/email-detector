@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-from analyze_email import DOCUMENT_MODEL, LinearTextDetector
+from detector.analyze_email import DOCUMENT_MODEL, LinearTextDetector
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 VALIDATION_PATH = ROOT / "data" / "public_text_split" / "validation.jsonl"
 REPORT_PATH = ROOT / "artifacts" / "validation_fpr20_by_dataset.json"
 BATCH_SIZE = 512

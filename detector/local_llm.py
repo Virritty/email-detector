@@ -5,7 +5,7 @@ from pathlib import Path
 from time import monotonic
 from urllib.request import build_opener, ProxyHandler, Request
 
-from eml_parser import parse_eml
+from detector.eml_parser import parse_eml
 
 
 DEFAULT_URL = "http://127.0.0.1:8082/v1/chat/completions"
